@@ -118,6 +118,14 @@ Same steps as above, under `packages/backend/src/providers/video/`.
 
 ---
 
+## First-time contributors
+
+Look for issues labeled [`good first issue`](https://github.com/Auto-Vio/autovio/labels/good%20first%20issue). These are scoped tasks that don't require deep knowledge of the full pipeline — great for getting familiar with the codebase.
+
+If you're unsure where to start, drop a comment on the issue and we'll point you in the right direction.
+
+---
+
 ## Pull request process
 
 1. **Open an issue first** for anything beyond a small bug fix — alignment before code saves time
