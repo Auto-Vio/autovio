@@ -2,6 +2,59 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Light mode colors */
+:root {
+  --background: 255 255 255;
+  --foreground: 15 23 42;
+  --card: 241 245 249;
+  --card-foreground: 15 23 42;
+  --popover: 255 255 255;
+  --popover-foreground: 15 23 42;
+  --primary: 168 85 247;
+  --primary-foreground: 255 255 255;
+  --secondary: 226 232 240;
+  --secondary-foreground: 15 23 42;
+  --muted: 241 245 249;
+  --muted-foreground: 100 116 139;
+  --accent: 236 72 153;
+  --accent-foreground: 255 255 255;
+  --border: 226 232 240;
+  --input: 226 232 240;
+  --ring: 168 85 247;
+}
+
+/* Dark mode colors */
+.dark {
+  --background: 2 6 23;
+  --foreground: 248 250 252;
+  --card: 15 23 42;
+  --card-foreground: 248 250 252;
+  --popover: 15 23 42;
+  --popover-foreground: 248 250 252;
+  --primary: 168 85 247;
+  --primary-foreground: 255 255 255;
+  --secondary: 31 41 55;
+  --secondary-foreground: 248 250 252;
+  --muted: 31 41 55;
+  --muted-foreground: 148 163 184;
+  --accent: 236 72 153;
+  --accent-foreground: 255 255 255;
+  --border: 51 65 85;
+  --input: 51 65 85;
+  --ring: 168 85 247;
+}
+
+/* Base styles */
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
 /* Timeline editor dark theme overrides */
 .timeline-dark .timeline-editor {
   background: #111827 !important;

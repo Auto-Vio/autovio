@@ -21,7 +21,11 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/license-PolyForm%20Noncommercial-blue" alt="License">
+  <a href="https://github.com/Auto-Vio/autovio/actions/workflows/ci.yml"><img src="https://github.com/Auto-Vio/autovio/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/Auto-Vio/autovio/stargazers"><img src="https://img.shields.io/github/stars/Auto-Vio/autovio?style=flat" alt="GitHub Stars"></a>
+  <a href="https://github.com/Auto-Vio/autovio/network/members"><img src="https://img.shields.io/github/forks/Auto-Vio/autovio?style=flat" alt="GitHub Forks"></a>
+  <a href="https://github.com/Auto-Vio/autovio/issues"><img src="https://img.shields.io/github/issues/Auto-Vio/autovio" alt="GitHub Issues"></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-PolyForm%20Noncommercial-blue" alt="License"></a>
   <img src="https://img.shields.io/badge/TypeScript-5.7-3178C6?logo=typescript&logoColor=white" alt="TypeScript">
   <img src="https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white" alt="React">
   <img src="https://img.shields.io/badge/Express-4-000000?logo=express&logoColor=white" alt="Express">

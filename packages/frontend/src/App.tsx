@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { useStore } from "./store/useStore";
 import { useAuthStore } from "./store/useAuthStore";
+import { useThemeStore, initializeTheme } from "./store/useThemeStore";
 import Layout from "./components/Layout";
 import Stepper from "./components/Stepper";
 import ProjectsList from "./components/ProjectsList";
@@ -67,7 +68,7 @@ function AuthenticatedApp() {
       <Layout onShowTokens={() => setShowTokensPage(true)}>
         <div className="flex flex-col items-center justify-center py-24">
           <Loader2 size={48} className="animate-spin text-purple-500 mb-4" />
-          <p className="text-gray-400">Loading work...</p>
+          <p className="text-gray-500 dark:text-gray-400">Loading work...</p>
         </div>
         <ProviderSettings />
         <ToastContainer />
@@ -87,17 +88,22 @@ function AuthenticatedApp() {
 
 export default function App() {
   const { isAuthenticated, loadFromStorage } = useAuthStore();
+  const { theme } = useThemeStore();
   const [authView, setAuthView] = useState<"login" | "register">("login");
   const [initialized, setInitialized] = useState(false);
 
   useEffect(() => {
+    initializeTheme();
     loadFromStorage();
     setInitialized(true);
   }, [loadFromStorage]);
 
+  const bgClass = theme === 'dark' ? 'bg-gray-950' : 'bg-white';
+  const textClass = theme === 'dark' ? 'text-white' : 'text-gray-900';
+
   if (!initialized) {
     return (
-      <div className="min-h-screen bg-gray-900 flex items-center justify-center">
+      <div className={`min-h-screen ${bgClass} flex items-center justify-center`}>
         <Loader2 size={48} className="animate-spin text-purple-500" />
       </div>
     );
