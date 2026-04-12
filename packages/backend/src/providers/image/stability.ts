@@ -5,7 +5,7 @@ export class StabilityProvider implements IImageProvider {
   readonly id = "stability";
   readonly name = "Stability AI";
   readonly models: ModelOption[] = [
-    { id: "stable-diffusion-xl-1024-v1-1", name: "SDXL 1.1", description: "High quality, 1024x1024" },
+    { id: "stable-diffusion-xl-1024-v1-0", name: "SDXL 1.1", description: "High quality, 1024x1024" },
     { id: "stable-diffusion-v1-6", name: "SD 1.6", description: "Classic stable diffusion" },
   ];
 
@@ -13,7 +13,7 @@ export class StabilityProvider implements IImageProvider {
     prompt: string,
     negativePrompt: string,
     apiKey: string,
-    modelId = "stable-diffusion-xl-1024-v1-1",
+    modelId = "stable-diffusion-xl-1024-v1-0",
     resolution?: { width: number; height: number },
   ): Promise<string> {
     const width = resolution?.width || 1024;

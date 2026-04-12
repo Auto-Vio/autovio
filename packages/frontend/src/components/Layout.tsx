@@ -57,39 +57,36 @@ export default function Layout({ children, onShowTokens }: LayoutProps) {
     goToProjectsList();
   };
 
-  const bgClass = darkMode ? "bg-gray-950" : "bg-gray-50";
-  const textClass = darkMode ? "text-white" : "text-gray-900";
-
   return (
-    <div className={`min-h-screen ${bgClass} ${textClass} transition-colors duration-200`}>
-      <header className={`border-b ${darkMode ? 'border-gray-800' : 'border-gray-200'} px-6 py-4 flex items-center justify-between`}>
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-white transition-colors duration-200">
+      <header className="border-b border-gray-200 dark:border-gray-800 px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-3 min-w-0">
           <h1 className="text-xl font-bold bg-gradient-to-r from-purple-400 to-pink-500 bg-clip-text text-transparent flex-shrink-0">
             AutoVio
           </h1>
-          <span className={`text-xs border rounded px-2 py-0.5 flex-shrink-0 ${darkMode ? 'text-gray-500 border-gray-700' : 'text-gray-500 border-gray-300'}`}>
+          <span className="text-xs text-gray-500 border border-gray-300 dark:border-gray-700 rounded px-2 py-0.5 flex-shrink-0">
             v0.1.0
           </span>
           {currentProjectId && (
             <div className="flex items-center gap-2 min-w-0">
               {showBreadcrumb ? (
                 <nav className="flex items-center gap-1.5 text-sm min-w-0" aria-label="Breadcrumb">
-                  <span className={`truncate max-w-[140px] sm:max-w-[180px] ${darkMode ? 'text-gray-500' : 'text-gray-500'}`} title={projectName ?? undefined}>
+                  <span className="text-gray-500 truncate max-w-[140px] sm:max-w-[180px]" title={projectName ?? undefined}>
                     {projectName ?? "…"}
                   </span>
-                  <ChevronRight size={14} className={darkMode ? 'text-gray-600' : 'text-gray-400'} aria-hidden />
-                  <span className={`font-medium truncate max-w-[120px] sm:max-w-[160px] ${darkMode ? 'text-gray-300' : 'text-gray-700'}`} title={currentWorkName}>
+                  <ChevronRight size={14} className="text-gray-400 dark:text-gray-600 flex-shrink-0" aria-hidden />
+                  <span className="text-gray-700 dark:text-gray-300 font-medium truncate max-w-[120px] sm:max-w-[160px]" title={currentWorkName}>
                     {currentWorkName}
                   </span>
                 </nav>
               ) : projectName ? (
-                <span className={`text-sm truncate max-w-[180px] ${darkMode ? 'text-gray-500' : 'text-gray-500'}`} title={projectName}>
+                <span className="text-sm text-gray-500 truncate max-w-[180px]" title={projectName}>
                   {projectName}
                 </span>
               ) : null}
               <button
                 onClick={goToProjectsList}
-                className={`flex items-center gap-1.5 text-sm transition-colors flex-shrink-0 ${darkMode ? 'text-gray-400 hover:text-white' : 'text-gray-600 hover:text-gray-900'}`}
+                className="flex items-center gap-1.5 text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors flex-shrink-0"
                 title="Back to projects"
               >
                 <FolderOpen size={18} />
@@ -101,38 +98,38 @@ export default function Layout({ children, onShowTokens }: LayoutProps) {
         <div className="flex items-center gap-2">
           <button
             onClick={() => setDarkMode(!darkMode)}
-            className={`p-2 rounded-lg transition-colors ${darkMode ? 'hover:bg-gray-800' : 'hover:bg-gray-200'}`}
+            className="p-2 rounded-lg transition-colors hover:bg-gray-200 dark:hover:bg-gray-800"
             title={darkMode ? "Switch to light mode" : "Switch to dark mode"}
           >
             {darkMode ? <Sun size={20} className="text-gray-400" /> : <Moon size={20} className="text-gray-600" />}
           </button>
           <button
             onClick={() => setShowSettings(true)}
-            className={`p-2 rounded-lg transition-colors ${darkMode ? 'hover:bg-gray-800' : 'hover:bg-gray-200'}`}
+            className="p-2 hover:bg-gray-200 dark:hover:bg-gray-800 rounded-lg transition-colors"
             title="Settings"
           >
-            <Settings size={20} className={darkMode ? 'text-gray-400' : 'text-gray-600'} />
+            <Settings size={20} className="text-gray-600 dark:text-gray-400" />
           </button>
 
           <div className="relative" ref={menuRef}>
             <button
               onClick={() => setShowUserMenu(!showUserMenu)}
-              className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-colors ${darkMode ? 'hover:bg-gray-800' : 'hover:bg-gray-200'}`}
+              className="flex items-center gap-2 px-3 py-2 hover:bg-gray-200 dark:hover:bg-gray-800 rounded-lg transition-colors"
             >
               <div className="w-8 h-8 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center">
                 <User size={16} className="text-white" />
               </div>
-              <span className={`text-sm hidden sm:block max-w-[100px] truncate ${darkMode ? 'text-gray-300' : 'text-gray-700'}`}>
+              <span className="text-sm text-gray-700 dark:text-gray-300 hidden sm:block max-w-[100px] truncate">
                 {user?.name}
               </span>
-              <ChevronDown size={16} className={darkMode ? 'text-gray-500' : 'text-gray-400'} />
+              <ChevronDown size={16} className="text-gray-400 dark:text-gray-500" />
             </button>
 
             {showUserMenu && (
-              <div className={`absolute right-0 mt-2 w-56 rounded-xl shadow-xl py-1 z-50 ${darkMode ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-200'} border`}>
-                <div className={`px-4 py-3 border-b ${darkMode ? 'border-gray-700' : 'border-gray-200'}`}>
-                  <p className={`text-sm font-medium truncate ${darkMode ? 'text-white' : 'text-gray-900'}`}>{user?.name}</p>
-                  <p className={`text-xs truncate ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>{user?.email}</p>
+              <div className="absolute right-0 mt-2 w-56 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-xl py-1 z-50">
+                <div className="px-4 py-3 border-b border-gray-200 dark:border-gray-700">
+                  <p className="text-sm font-medium text-gray-900 dark:text-white truncate">{user?.name}</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400 truncate">{user?.email}</p>
                 </div>
                 {onShowTokens && (
                   <button
@@ -140,7 +137,7 @@ export default function Layout({ children, onShowTokens }: LayoutProps) {
                       setShowUserMenu(false);
                       onShowTokens();
                     }}
-                    className={`w-full flex items-center gap-3 px-4 py-2.5 text-sm transition-colors ${darkMode ? 'text-gray-300 hover:bg-gray-700/50' : 'text-gray-700 hover:bg-gray-100'}`}
+                    className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors"
                   >
                     <Key size={16} />
                     API Tokens
@@ -148,7 +145,7 @@ export default function Layout({ children, onShowTokens }: LayoutProps) {
                 )}
                 <button
                   onClick={handleLogout}
-                  className={`w-full flex items-center gap-3 px-4 py-2.5 text-sm transition-colors ${darkMode ? 'text-red-400 hover:bg-gray-700/50' : 'text-red-600 hover:bg-gray-100'}`}
+                  className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-red-600 dark:text-red-400 hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors"
                 >
                   <LogOut size={16} />
                   Sign Out
