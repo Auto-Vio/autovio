@@ -18,6 +18,7 @@ import { OpenAILLMProvider } from "./llm/openai.js";
 
 // Image providers
 import { DallEProvider } from "./image/dalle.js";
+import { StabilityProvider } from "./image/stability.js";
 import { GeminiImageProvider } from "./image/gemini.js";
 
 // Video providers
@@ -39,6 +40,7 @@ const llmProviders: Record<string, ILLMProvider> = {
 const imageProviders: Record<string, IImageProvider> = {
   gemini: new GeminiImageProvider(),
   dalle: new DallEProvider(),
+  stability: new StabilityProvider(),
 };
 
 const videoProviders: Record<string, IVideoProvider> = {
